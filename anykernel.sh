@@ -32,6 +32,17 @@ NO_MAGISK_CHECK=true
 # import functions/variables and setup patching - see for reference (DO NOT REMOVE)
 . tools/ak3-core.sh
 
+ui_print " "
+ui_print "  RRRRR   EEEEE  V     V EEEEE  N   N  X   X"
+ui_print "  R    R  E      V     V E      NN  N   X X "
+ui_print "  RRRRR   EEEE   V     V EEEE   N N N    X  "
+ui_print "  R   R   E       V   V  E      N  NN   X X "
+ui_print "  R    R  EEEEE     V    EEEEE  N   N  X   X"
+ui_print " "
+ui_print "          R E V E N X   K E R N E L"
+ui_print "       RevenX Kernel for xaga (MT6895)"
+ui_print " "
+
 find_partition() {
   local path file;
   for path in /dev/block/mapper /dev/block/by-name /dev/block/bootdevice/by-name; do
