@@ -1,0 +1,6 @@
+Image.zst
+Image.zst.sha256
+module.tar.xz
+dt/
+config/vendor_dlkm_fs_config
+config/vendor_dlkm_file_contexts
