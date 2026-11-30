@@ -100,6 +100,9 @@ update_vendor_modules() (
         [ -f "$module" ] || abort "[!] Missing vendor_boot module files"
         set -- "$@" "add 0644 $module $module"
     done
+    if [ -f revenx-debug.sh ]; then
+        set -- "$@" "add 0755 revenx-debug.sh revenx-debug.sh"
+    fi
     "$BIN/magiskboot" cpio "$archive" "$@" || abort "[!] Failed to update vendor ramdisk modules"
 )
 
