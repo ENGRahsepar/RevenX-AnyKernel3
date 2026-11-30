@@ -6,7 +6,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=RevenX 6.12.38 for xaga by ENGRahsepar
+kernel.string=RevenX 6.12.119 for xaga by ENGRahsepar
 do.devicecheck=1
 do.modules=0
 do.systemless=0
