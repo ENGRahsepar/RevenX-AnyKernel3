@@ -135,6 +135,11 @@ step_begin "boot read and unpack"
 split_boot
 step_end
 patch_cmdline "clk_ignore_unused" "clk_ignore_unused"
+if [ -f "$AKHOME/revenx-selinux-permissive" ]; then
+    ui_print "- [!] VNL-DEBUG: SELinux permissive"
+    patch_cmdline "enforcing" "enforcing=0"
+    patch_cmdline "androidboot.selinux" "androidboot.selinux=permissive"
+fi
 
 if [ -f "$SPLITIMG/ramdisk.cpio" ]; then
     step_begin "boot ramdisk repack"
