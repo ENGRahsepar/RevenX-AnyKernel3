@@ -274,3 +274,12 @@ step_end
 step_begin "dtbo write and flush"
 write_image "$AKHOME/dtbo.img" "$dtbo_block"
 step_end
+
+for firmware in gpueb sspm vcp; do
+    firmware_image="$AKHOME/firmware/$firmware.img"
+    [ -s "$firmware_image" ] || abort "[!] Missing firmware image: $firmware_image"
+    firmware_block=$(find_partition "$firmware") || abort "[!] Missing $firmware partition"
+    step_begin "$firmware write and flush ($(cat "$AKHOME/firmware/profile"))"
+    write_image "$firmware_image" "$firmware_block"
+    step_end
+done
