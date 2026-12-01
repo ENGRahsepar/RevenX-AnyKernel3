@@ -139,6 +139,7 @@ if [ -f "$AKHOME/revenx-selinux-permissive" ]; then
     ui_print "- [!] VNL-DEBUG: SELinux permissive"
     patch_cmdline "enforcing" "enforcing=0"
     patch_cmdline "androidboot.selinux" "androidboot.selinux=permissive"
+    patch_cmdline "printk.devkmsg" "printk.devkmsg=on"
 fi
 
 if [ -f "$SPLITIMG/ramdisk.cpio" ]; then
